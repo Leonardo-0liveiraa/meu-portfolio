@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Essa linha faz o site se adaptar ao tamanho da tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Leonardo Lima</title>
+  <!-- Aqui eu puxo o arquivo CSS que está dentro da pasta css -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho do site com a minha logo e o menu de navegação -->
+  <header class="cabecalho">
+    <div class="container nav-container">
+      <!-- Usei &lt; e &gt; para aparecer os sinais de < > sem bugar o HTML -->
+      <a href="#inicio" class="logo">&lt;Leonardo<span>.dev</span>/&gt;</a>
+
+      <!-- Botão de 3 tracinhos que só aparece quando abre no celular -->
+      <button class="btn-menu" id="btn-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Links do menu que levam direto para cada seção da página -->
+      <nav class="menu-nav" id="menu-nav">
+        <ul>
+          <li><a href="#inicio" class="nav-link">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#habilidades" class="nav-link">Habilidades</a></li>
+          <li><a href="#projetos" class="nav-link">Projetos</a></li>
+          <li><a href="#laboratorio" class="nav-link">Lab JS</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Seção principal de apresentação (topo do site) -->
+    <section id="inicio" class="hero">
+      <div class="container hero-conteudo">
+        <div class="hero-texto">
+          <p class="badge-status">Estudante de Tecnologia &amp; Dev</p>
+          <h1>Olá, eu sou <br><span>Leonardo Lima de Oliveira</span></h1>
+          <h2>Estudante de Análise e Desenvolvimento de Sistemas</h2>
+          <p class="hero-descricao">
+            Gosto de desenvolver páginas web e praticar lógica de programação usando HTML5, CSS3 e JavaScript.
+          </p>
+          <div class="hero-botoes">
+            <a href="#projetos" class="btn btn-primario">Meus Projetos</a>
+            <a href="#contato" class="btn btn-secundario">Falar Comigo</a>
+          </div>
+        </div>
+
+        <!-- Área da minha foto de perfil -->
+        <div class="hero-imagem">
+          <div class="moldura-perfil">
+            <!-- Puxando a foto perfil-foto da pasta img (se a sua for .png, é só trocar o .jpg por .png) -->
+            <img src="img/perfil-foto.jpg" alt="Foto de perfil de Leonardo" onerror="this.style.display='none'; document.getElementById('avatar-fallback').style.display='flex';">
+            <!-- Se a foto não carregar por algum motivo, aparece esse quadrado com minhas iniciais -->
+            <div id="avatar-fallback" class="avatar-fallback">LL</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção contando um pouco sobre mim e meus estudos -->
+    <section id="sobre" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao">Sobre <span>Mim</span></h2>
+        <div class="sobre-grid">
+          <div class="sobre-texto">
+            <p>
+              Atualmente estou cursando <strong>Análise e Desenvolvimento de Sistemas (ADS)</strong> e venho praticando bastante a criação de sites e pequenas aplicações web.
+            </p>
+            <p>
+              Nos meus estudos, foco em estruturar bem o HTML, deixar o visual responsivo com CSS e Bootstrap, e dar vida às páginas usando JavaScript com manipulação do DOM, arrays, objetos e estruturas de decisão.
+            </p>
+          </div>
+
+          <!-- Três caixinhas rápidas resumindo meu momento atual -->
+          <div class="sobre-cards">
+            <div class="info-box">
+              <h3>Curso</h3>
+              <p>Análise e Desenvolvimento de Sistemas</p>
+            </div>
+            <div class="info-box">
+              <h3>Estudando</h3>
+              <p>HTML5, CSS3, Bootstrap e JavaScript</p>
+            </div>
+            <div class="info-box">
+              <h3>Meta</h3>
+              <p>Conquistar oportunidade na área de TI</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de habilidades -->
+    <section id="habilidades" class="secao secao-alternativa">
+      <div class="container">
+        <h2 class="titulo-secao">Minhas <span>Habilidades</span></h2>
+        <p class="subtitulo-secao">Tecnologias que venho praticando nas aulas e projetos.</p>
+        
+        <!-- Deixei essa div vazia porque o JavaScript vai criar os cards aqui dentro sozinho -->
+        <div id="lista-habilidades" class="grid-habilidades"></div>
+      </div>
+    </section>
+
+    <!-- Seção dos projetos realizados -->
+    <section id="projetos" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao">Meus <span>Projetos</span></h2>
+        <p class="subtitulo-secao">Atividades e sites desenvolvidos durante o curso.</p>
+
+        <!-- Botões para filtrar os projetos por tecnologia usando JavaScript -->
+        <div class="filtros-projetos">
+          <button class="btn-filtro ativo" data-categoria="todos">Todos</button>
+          <button class="btn-filtro" data-categoria="web">HTML &amp; CSS</button>
+          <button class="btn-filtro" data-categoria="bootstrap">Bootstrap</button>
+          <button class="btn-filtro" data-categoria="javascript">JavaScript</button>
+        </div>
+
+        <!-- Outra div vazia que o JavaScript preenche dinamicamente -->
+        <div id="lista-projetos" class="grid-projetos"></div>
+      </div>
+    </section>
+
+    <!-- Mini aplicação em JavaScript igual fizemos nas atividades de formulário -->
+    <section id="laboratorio" class="secao secao-alternativa">
+      <div class="container">
+        <h2 class="titulo-secao">Laboratório <span>JavaScript</span></h2>
+        <p class="subtitulo-secao">Teste prático de cálculo usando eventos de clique e DOM.</p>
+
+        <div class="lab-card">
+          <h3>Simulador de Orçamento de Site</h3>
+          <p>Escolha o tipo de projeto e quantas páginas ele vai ter para calcular o valor estimado:</p>
+
+          <div class="lab-form">
+            <div class="campo-grupo">
+              <label for="tipo-projeto">Tipo de Site:</label>
+              <select id="tipo-projeto">
+                <option value="landing">Landing Page (Página Única)</option>
+                <option value="institucional">Site Institucional</option>
+                <option value="sistema">Sistema Web Interativo</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="qtd-paginas">Número de Páginas:</label>
+              <input type="number" id="qtd-paginas" min="1" max="20" value="4">
+            </div>
+
+            <!-- Botão que dispara a função de cálculo no script.js -->
+            <button type="button" id="btn-calcular" class="btn btn-primario">Calcular Valor</button>
+          </div>
+
+          <!-- Aqui aparece o resultado depois que clica no botão -->
+          <div id="resultado-lab" class="resultado-box">
+            Selecione as opções acima e clique em Calcular Valor.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção final com minhas redes sociais e formulário -->
+    <section id="contato" class="secao">
+      <div class="container">
+        <h2 class="titulo-secao">Entre em <span>Contato</span></h2>
+        <p class="subtitulo-secao">Minhas redes sociais e formulário para mandar mensagem.</p>
+
+        <div class="contato-grid">
+          <div class="contato-info">
+            <h3>Onde me encontrar</h3>
+            <p>Clique nos links abaixo para acessar meu GitHub, LinkedIn, Instagram ou e-mail:</p>
+
+            <ul class="lista-social">
+              <li>
+                <strong>GitHub:</strong>
+                <a href="https://github.com/Leonardo-0liveiraa" target="_blank">github.com/Leonardo-0liveiraa</a>
+              </li>
+              <li>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/leonardo-lima-3705a4266" target="_blank">linkedin.com/in/leonardo-lima-3705a4266</a>
+              </li>
+              <li>
+                <strong>Instagram:</strong>
+                <a href="https://www.instagram.com/leonardo.0liver/" target="_blank">@leonardo.0liver</a>
+              </li>
+              <li>
+                <strong>E-mail:</strong>
+                <a href="mailto:leonardolimadeoliveira4@gmail.com">leonardolimadeoliveira4@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Formulário que o JavaScript valida antes de enviar -->
+          <form id="form-contato" class="contato-form">
+            <div class="campo-grupo">
+              <label for="nome">Seu Nome</label>
+              <input type="text" id="nome" placeholder="Digite seu nome">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="email">Seu E-mail</label>
+              <input type="email" id="email" placeholder="Digite seu e-mail">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" rows="4" placeholder="Escreva sua mensagem aqui..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primario">Enviar Mensagem</button>
+            <!-- Mensagem de erro ou sucesso aparece aqui -->
+            <div id="feedback-contato" class="feedback-form"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé simples da página -->
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; <span id="ano-atual">2026</span> - Desenvolvido por Leonardo Lima de Oliveira</p>
+      <p class="rodape-sub">Projeto de Portfólio - HTML, CSS e JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Carrego o arquivo JavaScript no final para garantir que todo o HTML já carregou antes -->
+  <script src="js/script.js"></script>
+</body>
+</html>
